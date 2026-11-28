@@ -470,7 +470,7 @@ hq\.venv\Scripts\python hq\worker.py    # → 127.0.0.1:5178
 &amp; "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P tools/render_blender.py -- takes/&lt;take&gt;.glb --side-by-side</code></pre>
     <p>適合重定向的提示：<b>正對鏡頭、四肢遠離身體</b>——跳舞、踢腿、武術型、運動模仿、慶祝、清楚的手勢。翻滾、旋轉、地板動作、手臂交叉或被擋住，會讓單鏡頭姿態估計判斷錯誤。</p>
     <figure class="shot"><img src="ai-game-skills-guide-assets/prompt2rig-app.png" alt="prompt2rig 應用程式介面：左側是生成的影片與姿態疊圖，中間是角色舞台，下方是結果列表" loading="lazy" data-zoom><figcaption>官方 App 介面：左為生成影片與姿態疊圖，中為角色舞台，下方為各次結果。圖片來源：官方 repository。</figcaption></figure>
-    <p>另一個功能是 <b>stream mode</b>：一段接一段的連續演出，每次新片段都從上一段的最後一帧接著走，HQ 動作好了就播，等待下一段生成時用短 idle 片段墊著。</p>
+    <p>另一個功能是 <b>stream mode</b>：一段接一段的連續演出，每次新片段都從上一段的最後一幀接著走，HQ 動作好了就播，等待下一段生成時用短 idle 片段墊著。</p>
   </div>
 
   <h3>詳細說明</h3>
@@ -509,7 +509,7 @@ hq\.venv\Scripts\python hq\worker.py    # → 127.0.0.1:5178
 
   <h3>簡介</h3>
   <div class="panel">
-    <p>八個技能，把「3D／動畫網站」的整套工作流包起來：即時 three.js 場景、隨滾動播放的影片、Safari 也能播的透明影片、眼神跟著游標的角色、機器爆炸圖、背後的 AI 素材规划，以及<b>用真瀏覽器檢查成果</b>與<b>錄成 60fps 影片</b>。</p>
+    <p>八個技能，把「3D／動畫網站」的整套工作流包起來：即時 three.js 場景、隨滾動播放的影片、Safari 也能播的透明影片、眼神跟著游標的角色、機器爆炸圖、背後的 AI 素材規劃，以及<b>用真瀏覽器檢查成果</b>與<b>錄成 60fps 影片</b>。</p>
     <p>作者的原則很務實：<b>每個技巧都先用它做出一個真網站，每個腳本都先在真實素材上跑過</b>。示範的希臘式亭子與馬達爆炸圖，全部是程式碼生成——沒有模型檔、沒有要下載的貼圖。</p>
     <figure class="shot cover"><img src="ai-game-skills-guide-assets/open3d-cover.webp" alt="Open 3D Skills 封面：3D 網站畫面" loading="lazy" data-zoom><figcaption>官方封面。圖片來源：官方 repository。</figcaption></figure>
   </div>
@@ -554,7 +554,7 @@ npx skills add Moh4696/open-3d-skills --skill threejs-scene     # 只裝一個
       <li><b>Check</b>：<code>site-check</code> 在真瀏覽器把所有狀態拍下來，錯誤、空白畫布、手機排版壞掉就失敗。</li>
       <li><b>Show it</b>：<code>frame-capture</code> 錄成流暢影片給 X / YouTube / 客戶，並做 before-after 比較。</li>
     </ol>
-    <p><b>需求</b>：Node 22.20+；Python 3.9+（<code>pip install -r requirements.txt</code> 裝 Playwright、Pillow、NumPy、OpenCV，再 <code>python3 -m playwright install chromium webkit</code>）；ffmpeg 在 PATH。影像／影片生成服務<b>任选一家</b>即可——技能描述的是模型「必須會什麼」，而非綁死某家；README 說它們是用 Higgsfield、MiniMax、Kling、Seedance、Nano Banana 做出來的。</p>
+    <p><b>需求</b>：Node 22.20+；Python 3.9+（<code>pip install -r requirements.txt</code> 裝 Playwright、Pillow、NumPy、OpenCV，再 <code>python3 -m playwright install chromium webkit</code>）；ffmpeg 在 PATH。影像／影片生成服務<b>任選一家</b>即可——技能描述的是模型「必須會什麼」，而非綁死某家；README 說它們是用 Higgsfield、MiniMax、Kling、Seedance、Nano Banana 做出來的。</p>
     <p>模組是純 ES modules，<b>不需建置流程，也能用在 React / Vue / Svelte</b>。技能可以只裝一個，彼此用名字互相提及但都能單獨運作。</p>
     <a class="btn" href="https://github.com/Moh4696/open-3d-skills" target="_blank" rel="noopener">開啟 GitHub 專案 ↗</a>
   </div>
