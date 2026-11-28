@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 遊戲開發技能地圖 · 7 個開源專案導覽</title>
+<meta name="description" content="以繁體中文介紹 7 個 AI 代理人技能開源專案：Claude-Code-Game-Studios、agent-sprite-forge、teardown、blender-skills、scenario-labs/skills、prompt2rig、open-3d-skills。">
+<style>
+  :root{
+    --bg:#0b0f1a; --bg2:#111827; --card:#151b2b; --card2:#1b2336;
+    --line:#2a3450; --txt:#e8edf7; --muted:#9aa7c2; --accent:#7dd3fc;
+    --accent2:#c4b5fd; --green:#86efac; --amber:#fcd34d; --pink:#f9a8d4;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:88px}
+  body{
+    margin:0; background:radial-gradient(1200px 600px at 15% -10%,#1e293b 0%,transparent 60%),var(--bg);
+    color:var(--txt); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    line-height:1.8; font-size:16px;
+  }
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink));z-index:100;transition:width .1s linear}
+  header.hero{max-width:1120px;margin:0 auto;padding:72px 24px 34px}
+  .kicker{color:var(--accent);letter-spacing:.18em;font-size:13px;font-weight:700}
+  h1{font-size:clamp(30px,5vw,54px);line-height:1.2;margin:12px 0 16px}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);max-width:780px;font-size:17px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+  nav.toc{position:sticky;top:0;z-index:50;background:rgba(11,15,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav.toc .inner{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:13px;padding:6px 11px;border-radius:8px;transition:.2s}
+  nav.toc a:hover,nav.toc a.active{color:var(--txt);background:var(--card2)}
+  main{max-width:1120px;margin:0 auto;padding:30px 24px 90px}
+  section{scroll-margin-top:80px;margin-bottom:56px}
+  h2{font-size:26px;margin:0 0 6px;line-height:1.35}
+  h2 .num{color:var(--accent);font-size:14px;display:block;letter-spacing:.12em;margin-bottom:4px}
+  h3{font-size:15px;letter-spacing:.06em;margin:26px 0 10px;color:var(--accent2)}
+  p{margin:10px 0}
+  a{color:var(--accent)}
+  .sub{color:var(--muted);margin-top:4px}
+  .panel{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-top:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .tile b{color:var(--accent)}
+  .tile small{color:var(--muted);display:block;margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--accent);font-weight:600;background:rgba(125,211,252,.05)}
+  tr:last-child td{border-bottom:none}
+  .scroll{overflow-x:auto}
+  pre{background:#080c15;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.65;margin:10px 0}
+  code{font-family:"Cascadia Code",Consolas,"Noto Sans Mono TC",monospace;color:#d8e6ff}
+  pre code{color:#cfe3ff}
+  .cmt{color:#6b7a99}
+  ul,ol{padding-left:22px;margin:8px 0}
+  li{margin:5px 0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--muted)}
+  .tag.hot{color:var(--amber);border-color:rgba(252,211,77,.35)}
+  .tag.license{color:var(--green);border-color:rgba(134,239,172,.35)}
+  .btn{display:inline-block;margin-top:16px;text-decoration:none;background:var(--accent);color:#08111f;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px}
+  .btn:hover{filter:brightness(1.08)}
+  .note{border-left:3px solid var(--amber);background:rgba(252,211,77,.06);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+  .note.warn{border-color:var(--pink);background:rgba(249,168,212,.06)}
+  .badge{display:inline-block;font-size:12px;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted);margin-left:8px}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0;font-size:14px}
+  .flow span{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+  .flow i{color:var(--accent);font-style:normal}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:28px 24px 50px;max-width:1120px;margin:0 auto}
+  footer a{color:var(--muted)}
+  #top{position:fixed;right:22px;bottom:22px;z-index:60;display:none;background:var(--card2);border:1px solid var(--line);color:var(--accent);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13px}
+  /* ---- 圖片 ---- */
+  figure.shot{margin:16px 0 0}
+  figure.shot img,figure.gal img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#080c15;border-radius:12px}
+  figure.shot figcaption,figure.gal figcaption{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.6}
+  figure.shot img[data-zoom],figure.gal img[data-zoom]{cursor:zoom-in}
+  figure.cover img{max-height:360px;object-fit:cover}
+  figure.logo{margin:10px 0 0}
+  figure.logo img{width:170px;max-width:100%;background:transparent;border-radius:8px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+  figure.gal{margin:0}
+  figure.gal img{aspect-ratio:4/3;object-fit:contain;padding:6px}
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgba(5,8,14,.94);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:92vh;border-radius:10px;box-shadow:0 20px 80px rgba(0,0,0,.7)}
+  .lightbox span{position:absolute;bottom:18px;color:var(--muted);font-size:13px}
+  @media(max-width:640px){header.hero{padding-top:46px}.panel{padding:18px}body{font-size:15px}figure.cover img{max-height:260px}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="kicker">開源專案導覽 · 2026-11-29 快照</div>
+  <h1>從一句話到<br><span>可玩、可拆、可上線</span></h1>
+  <p class="lead">七個圍繞「AI 代理人（Agent，能自己動手做事的 AI 助理）」的開源技能專案：有人把 Claude Code 變成遊戲工作室，有人讓一張角色設定圖長出整套動畫，有人把機器拆開來講給你看。以下用<b>簡介 → 實例 → 詳細說明</b>逐個介紹。</p>
+  <div class="meta">
+    <span class="chip">7 個專案</span>
+    <span class="chip">Agent Skill（代理人技能，給 AI 看的說明書）</span>
+    <span class="chip">Claude Code / Codex / OpenCode / Cursor / Gemini CLI</span>
+    <span class="chip">大多為 MIT 授權</span>
+  </div>
+</header>
+
+<nav class="toc"><div class="inner">
+  <a href="#overview">總覽比較</a>
+  <a href="#studios">① Game Studios</a>
+  <a href="#sprite">② Sprite Forge</a>
+  <a href="#teardown">③ Teardown</a>
+  <a href="#blender">④ Blender Skills</a>
+  <a href="#scenario">⑤ Scenario Skills</a>
+  <a href="#prompt2rig">⑥ Prompt2Rig</a>
+  <a href="#open3d">⑦ Open 3D Skills</a>
+  <a href="#combo">如何搭配</a>
+</div></nav>
+
+<main>
+
+<!-- ============ 總覽 ============ -->
+<section id="overview">
+  <h2><span class="num">00 / OVERVIEW</span>一張表看懂七個專案</h2>
+  <p class="sub">把它們想成一條遊戲生產線：<b>想點子 → 生素材 → 綁動作 → 做網站 → 驗證</b>。每個專案佔的位置不同。</p>
+  <div class="gallery">
+    <figure class="gal"><img src="ai-game-skills-guide-assets/sprite-banner.png" alt="Agent Sprite Forge 的專案橫幅，展示角色精靈圖" loading="lazy" data-zoom><figcaption>Sprite Forge · 專案橫幅</figcaption></figure>
+    <figure class="gal"><img src="ai-game-skills-guide-assets/blender-banner.png" alt="Blender Skills 的專案橫幅" loading="lazy" data-zoom><figcaption>Blender Skills · 專案橫幅</figcaption></figure>
+    <figure class="gal"><img src="ai-game-skills-guide-assets/open3d-cover.webp" alt="Open 3D Skills 的封面，展示 3D 網站畫面" loading="lazy" data-zoom><figcaption>Open 3D Skills · 封面</figcaption></figure>
+  </div>
+  <div class="panel scroll">
+    <table>
+      <thead><tr><th>專案</th><th>做什麼（核心）</th><th>主要產出</th><th>需要的外力</th><th>授權</th><th>Star（約）</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#studios">Claude-Code-Game-Studios</a></td><td>把 AI 變成整個遊戲開發團隊</td><td>brief、可玩原型、Growing 後的 Web/Godot 專案</td><td>Claude Code、Python、瀏覽器</td><td>MIT</td><td>41.3k</td></tr>
+        <tr><td><a href="#sprite">agent-sprite-forge</a></td><td>一張角色圖 → 整套 2D 動作幀與地圖</td><td>透明 PNG 幀、GIF、動畫包、Tiled/Godot/LDtk 地圖</td><td>Image/Video 模型或本機 CLI、Python、ffmpeg</td><td>MIT</td><td>6.1k</td></tr>
+        <tr><td><a href="#teardown">teardown</a></td><td>把機器變成可拆解的 3D 說明頁</td><td>單一離線 HTML、60fps 影片</td><td>Node 20+、Playwright、ffmpeg</td><td>MIT</td><td>4.4k</td></tr>
+        <tr><td><a href="#blender">blender-skills</a></td><td>用 AI 跑完整 Blender 3D 管線</td><td>模型、UV、PBR 材質、綁骨、動畫、匯出檔</td><td>Blender 5.2 LTS+（可選 MCP）</td><td>MIT</td><td>3.0k</td></tr>
+        <tr><td><a href="#scenario">scenario-labs/skills</a></td><td>透過 MCP 產出「可上線」素材，並控管一致性與成本</td><td>圖片、影片、聲音、3D、品牌套件、DCC 操作流程</td><td>Scenario MCP／帳號、各 DCC 軟體</td><td>MIT</td><td>4.2k</td></tr>
+        <tr><td><a href="#prompt2rig">prompt2rig</a></td><td>打字描述動作，讓角色真的演出來</td><td>即時預覽、Mixamo 動作、.glb 匯出</td><td>fal API key、NVIDIA GPU（HQ 模式）</td><td>Apache-2.0（部分元件非商用）</td><td>626</td></tr>
+        <tr><td><a href="#open3d">open-3d-skills</a></td><td>用程式碼做 3D／動畫網站</td><td>three.js 場景、滾動影片、透明影片、爆炸圖</td><td>Node 22.20+、Python、ffmpeg</td><td>MIT</td><td>546</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">名詞小抄：<b>MCP</b>（Model Context Protocol，模型上下文協定）＝讓 AI 連接外部服務的通用插頭；<b>Hook</b>＝在特定動作前後自動執行的檢查腳本；<b>headless</b>（無頭）＝沒有視窗、由程式操控的瀏覽器。</div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="studios">
+  <h2><span class="num">01 / CLAUDE-CODE-GAME-STUDIOS</span>把 Claude Code 變成整個遊戲工作室</h2>
+  <div class="tags">
+    <span class="tag hot">★ 41.3k</span><span class="tag">49 個代理人</span><span class="tag">75 個技能</span><span class="tag">15 個 Hooks</span><span class="tag">62 份模板</span><span class="tag license">MIT</span>
+  </div>
+
+  <h3>簡介</h3>
+  <div class="panel">
+    <p>這是一個<b>模板（template，可複製的專案起手架）</b>：在複製出來的資料夾裡打開 Claude Code，說你想做什麼遊戲，它會問幾個問題、寫一頁設計簡報（brief），接著做出一個點兩下就能開的瀏覽器遊戲。之後你可以用自然語言一直改、一直長大，最後再「收尾」準備發行。</p>
+    <p>規模很大：<b>49 個代理人</b>（creative director、lead programmer、QA tester……）、<b>75 個 slash 技能</b>、<b>15 個自動檢查 hook</b>、<b>14 條依目錄路徑生效的程式規範</b>。但預設走的是「輕量路徑」——先有可玩的遊戲，再有文件。</p>
+    <figure class="shot"><img src="ai-game-skills-guide-assets/studios-og.png" alt="Claude-Code-Game-Studios 的官方 GitHub 預覽圖" loading="lazy" data-zoom><figcaption>官方 GitHub 專案預覽圖（自動產生的社交卡片）。圖片來源：GitHub。</figcaption></figure>
+    <div class="flow"><span>描述點子</span><i>→</i><span>問 1 輪問題</span><i>→</i><span>一頁 brief</span><i>→</i><span>可玩原型</span><i>→</i><span>修改／長大／發行</span></div>
+  </div>
+
+  <h3>實例</h3>
+  <div class="panel">
+<pre><code># 在專案根目錄執行 claude 後，直接說：
+/prototype a fishing game where the rare fish only bite at dusk
+
+# 不知道從哪開始？
+/start        # 問你現在在哪個階段，帶你選工作流
+/next-step    # 告訴你下一步該做什麼
+/brainstorm   # 從零發想遊戲點子
+/setup-engine godot 4.7   # 直接指定引擎</code></pre>
+    <p>實際流程：</p>
+    <ol>
+      <li><b>問問題</b>：依類型選出會影響遊戲的關鍵選擇（感覺、畫面、難度、目標），每題都有預設答案，所以你可以說「你決定」。</li>
+      <li><b>一頁簡報</b>：寫到 <code>design/game-brief.md</code>，保留你原話，列外觀、第一分鐘、挑戰、功能與「之後再說」。你讀過後說「做吧」或先改。</li>
+      <li><b>第一次建置</b>：遊戲放 <code>prototypes/&lt;name&gt;/</code>，圖形全部畫出來（不用 emoji 拼貼、不抄別的遊戲），而且不能太簡單。</li>
+      <li><b>先檢查再交給你</b>：用無頭瀏覽器模擬按鍵，確認能開、會反應；字太小、重疊、畫面外的問題會修一輪；brief 每一行被標成 built / missing / broken / 無法評估。交還卡片最後會寫「尚未由真人試玩」。</li>
+    </ol>
+    <p>之後：<b>打招呼就改</b>（每次改動都對照你要保留／避免的東西，並存成可回去的 checkpoint）、<b>分享</b>（去掉調整面板的乾淨副本，可上 itch.io）、<b>長大</b>（變成 Vite + TypeScript 的真正 web 專案，一次加一個功能並 commit）、<b>完成</b>（<code>/cut</code> 提出刪減與上市清單）。</p>
+  </div>
+
+  <h3>詳細說明</h3>
+  <div class="panel">
+    <p><b>引擎支援</b>（<code>project.yaml</code> 是唯一設定來源）：</p>
+    <div class="scroll"><table>
+      <tr><th>引擎</th><th>engine.name</th><th>程式根目錄</th><th>備註</th></tr>
+      <tr><td>Web（預設）</td><td><code>Web</code></td><td><code>src/</code></td><td>可選 three.js / Phaser / PixiJS 起手</td></tr>
+      <tr><td>Godot 4</td><td><code>Godot</code></td><td><code>src/</code></td><td>GDScript、C#、GDExtension</td></tr>
+      <tr><td>Unity</td><td><code>Unity</code></td><td><code>Assets/</code></td><td>Unity 只編譯 <code>Assets/</code> 與 <code>Packages/</code></td></tr>
+      <tr><td>Unreal 5</td><td><code>Unreal</code></td><td><code>Source/&lt;Module&gt;/</code></td><td>C++ 與 Blueprints</td></tr>
+    </table></div>
+    <p><b>流程重量 <code>modes.rigor</code></b> 是單一旋鈕，背後控制六個開關（文件密度、QA 層級、審查人數、團隊大小等）：</p>
+    <ul>
+      <li><code>minimal</code>（預設）：不用 GDD、文件精簡、自動測試可豁免——但<b>畫面仍要看</b>。</li>
+      <li><code>standard</code>：5 個必要 GDD 章節、標準 QA 證據、精簡審查。</li>
+      <li><code>full</code>：8 章節、完整文件與 QA、完整導演審查。</li>
+    </ul>
+    <p>README 直接給了實測數字：<code>minimal</code> 在寫第一行遊戲碼前只產生 <b>1 份文件、0 分鐘</b>；<code>standard</code> 是 <b>30 份、58 分鐘</b>。兩位盲測審查者與真人試玩反而把 standard 建物力排<b>最後一名</b>——多出的 29 份文件買到的是可追溯性，不是更好的遊戲。所以才把輕量設為預設。</p>
+    <p><b>Studio mode（工作室模式）</b>：當遊戲長到約九個 story／feature，<code>/next-step</code> 會建議開啟。代理人分三層：Tier 1 導演（creative / technical director、producer）→ Tier 2 部門主管（game designer、lead programmer、art director 等）→ Tier 3 專家（gameplay / AI / network programmer、sound designer、QA tester 等）。衝突往上級升級，跨域變更由 producer 協調。</p>
+    <div class="note"><b>它不是自動駕駛。</b>代理人的協作協定是：先問 → 給 2–4 個選項與優缺點 → <b>你決定</b> → 先草稿 → 你批准才寫入。你永遠握著方向盤。</div>
+    <p><b>目錄結構（節錄）</b>：</p>
+<pre><code>CLAUDE.md · project.yaml          # 主設定 / 引擎、模式、目標
+.claude/agents/                   # 49 個代理人定義
+.claude/skills/                   # 75 個 slash 技能
+.claude/hooks/                    # 18 支 bash 腳本
+.claude/rules/                    # 14 條路徑規範
+prototypes/                       # 一次性原型，與 src/ 隔離
+src/ · assets/ · design/ · docs/ · tests/ · production/
+studio-tests/                     # 測試「框架本身」，不是測試你的遊戲</code></pre>
+    <p><b>設計哲學</b>：Playable first、MDA（Mechanics 機制／Dynamics 動態／Aesthetics 美感）、自我決定理論（自主、勝任、關聯）、心流（挑戰與技巧平衡）、Bartle 玩家類型、Verification-Driven Development（先驗證再實作）。</p>
+    <p><b>平台</b>：Windows 10（Git Bash）為主，macOS 與 Linux 也測過；缺選用工具時-hook 會優雅降級，唯一例外是沒有 Python 時會擋下含資料 JSON 的 commit。授權 MIT。</p>
+    <a class="btn" href="https://github.com/Donchitos/Claude-Code-Game-Studios" target="_blank" rel="noopener">開啟 GitHub 專案 ↗</a>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="sprite">
+  <h2><span class="num">02 / AGENT-SPRITE-FORGE</span>一張設定圖，長出整套角色動作</h2>
+  <div class="tags">
+    <span class="tag hot">★ 6.1k</span><span class="tag">5 個技能</span><span class="tag">2D 精靈 / 地圖</span><span class="tag">Claude / Codex / Grok</span><span class="tag license">MIT</span>
+  </div>
+
+  <h3>簡介</h3>
+  <div class="panel">
+    <p>「精靈（sprite）」是遊戲裡的角色貼圖幀。這個專案的核心承諾很漂亮：<b>核准一張角色定裝照，就能得到這個角色的所有動作</b>——已去背、已對位、循環已挑好、單次動作已調到遊戲速度，並封裝成引擎能吃的格式。</p>
+    <p>做法：先產生一張 master still（設定圖），再讓 AI 依每個動作各生成一段「圖轉影片」（image-to-video），最後用<b>決定論的 Python 工具</b>把每段影片去背、對位、挑循環、重定時、上色、封裝。它反覆強調一件事：<b>數字能檢查的，和眼睛要檢查的，是兩回事</b>——代理人必須看過每張 review sheet 才接受動作，因為數字看不出武器被換掉或臉被遮住。</p>
+    <figure class="shot cover"><img src="ai-game-skills-guide-assets/sprite-banner.png" alt="Agent Sprite Forge 專案橫幅" loading="lazy" data-zoom><figcaption>專案橫幅。圖片來源：官方 repository。</figcaption></figure>
+  </div>
+
+  <h3>實例</h3>
+  <div class="panel">
+<pre><code># 步驟 1：做主角設定圖（會產生 3 個候選、讓你選一個）
+Use $generate2dsprite to make a master still of Aria, a young swordswoman hero:
+short dark hair, a teal hooded cloak, a long red scarf and one steel sword.
+Side view, facing right, HD.
+
+# 步驟 2：從這張圖做出整套動作，並封裝給 Godot 與網頁
+Use $video2dsprite to animate the approved Aria master:
+idle, walk, run, attack, jump and hurt. Package them for Godot and the web.</code></pre>
+    <p>底層實際跑的指令（<code>sprite_set.py</code> 可以中斷續跑，且同一片段不會生成第二次）：</p>
+<pre><code>python sprite_set.py plan   --master art/aria-master/master.json --output-dir art/aria-set
+python sprite_set.py run    --plan art/aria-set/set_plan.json
+python sprite_set.py review --plan art/aria-set/set_plan.json
+python sprite_set.py accept --plan art/aria-set/set_plan.json --action run --take 2
+python sprite_set.py report --plan art/aria-set/set_plan.json</code></pre>
+    <p>其他例子：像素外觀（給一張你喜歡的 1x 角色當參考，整組角色都照它的像素大小與調色）、hibit（先要 AI 畫「乾淨的平塗無描邊圖」，再自己把像素算出來）、以及從一張照片做出可走進去的房間（<code>generate2dmap</code>）。</p>
+    <div class="gallery">
+      <figure class="gal"><img src="ai-game-skills-guide-assets/sprite-aria-master.png" alt="女劍士 Aria 的設定圖，側面、藍綠色斗篷、紅圍巾" loading="lazy" data-zoom><figcaption>① 核准的設定圖：Aria，側面朝右。</figcaption></figure>
+      <figure class="gal"><img src="ai-game-skills-guide-assets/sprite-aria-set.gif" alt="Aria 的六個動作循環：待機、走路、跑步、攻擊、跳躍、受傷" loading="lazy" data-zoom><figcaption>② 六個動作，每個動作各一段圖轉影片（動圖）。</figcaption></figure>
+      <figure class="gal"><img src="ai-game-skills-guide-assets/sprite-battle.gif" alt="Pixel looks 風格的戰鬥畫面，四個角色在 384x216 場景中戰鬥" loading="lazy" data-zoom><figcaption>③ Pixel looks：1x 像素角色組成的戰鬥場面（動圖）。</figcaption></figure>
+    </div>
+  </div>
+
+  <h3>詳細說明</h3>
+  <div class="panel">
+    <p><b>五個技能要一起裝</b>（它們用相對路徑互相呼叫）：</p>
+    <div class="scroll"><table>
+      <tr><th>技能</th><th>用途</th></tr>
+      <tr><td><code>generate2dsprite</code></td><td>設定圖、角色、生物、道具、圖示、特效；幀的對位與封裝</td></tr>
+      <tr><td><code>video2dsprite</code></td><td>從一張設定圖做出整套動作；去背、挑循環、重定時、匯出</td></tr>
+      <tr><td><code>generate2dmap</code></td><td>俯視／橫向捲軸地圖、磚塊、物件包、碰撞與可達性檢查</td></tr>
+      <tr><td><code>generate2dmedia</code></td><td>所有生成請求的路由：選 API、本機 CLI 或程式繪圖</td></tr>
+      <tr><td><code>codeart2d</code></td><td>沒有任何影像路線時的最後手段：用程式畫出像素圖、FX、自動磚</td></tr>
+    </table></div>
+    <p><b>三條生成路線（依序嘗試）</b>：① 你自己設 API key（OpenAI、Gemini、xAI、BytePlus、fal.ai）；② 已登入的 Codex / Grok CLI（吃訂閱額度，不吃 API 錢）；③ <code>codeart2d</code> 程式繪圖（永遠會標明是畫出來的）。被平台拒絕、或可能花錢的結果<b>不會</b>自動換路線重試。</p>
+    <p><b>管線</b>：</p>
+<pre><code>設定圖 → 每個動作一段影片 → 剪輯 → 後製 → 封裝匯出
+master_still.py → sprite_set.py → gait_loop.py/retime.py → finish_frames.py → engine_export.py</code></pre>
+    <p><b>公開的量測數據（README 附圖可查）</b>，0.4 版前 → 後：</p>
+    <div class="scroll"><table>
+      <tr><th>指標</th><th>之前</th><th>0.4</th></tr>
+      <tr><td>像素狐狸每幀顏色數</td><td>594–709</td><td><b>16–19</b></td></tr>
+      <tr><td>alpha 階數（透明度層級）</td><td>199</td><td><b>2</b></td></tr>
+      <tr><td>去背後紫色溢色</td><td>0.704</td><td><b>0</b></td></tr>
+      <tr><td>去背 145 幀耗時</td><td>271 秒</td><td><b>44 秒</b></td></tr>
+      <tr><td>攻擊單次動作長度</td><td>4.1 秒（慢動作）</td><td><b>0.7 秒</b></td></tr>
+    </table></div>
+    <p><b>匯出目標</b>：<code>animation.json</code> 3.0（PNG atlas、VP9 alpha WebM、packed-alpha MP4）、Godot SpriteFrames / Sprite3D、Aseprite JSON、Tiled / Godot / LDtk 地圖。README 誠實註明：<b>編輯器內的匯入還沒逐一驗證過</b>。</p>
+    <p><b>花錢有帳本</b>：每次呼叫都記到 <code>.forge/ledger.jsonl</code>（含估價、job id、artifact 的 sha256）。沒有預設上限，可自行設 <code>--budget-usd</code>、<code>--max-calls</code> 等。API key 只在記憶體裡讀，不會印出或寫入 Command Line。</p>
+    <div class="note warn">提醒：影像／影片生成很可能產生費用。這個專案的設計是「先報帳本、再由你決定」，使用前請先確認額度。</div>
+    <a class="btn" href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">開啟 GitHub 專案 ↗</a>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="teardown">
+  <h2><span class="num">03 / TEARDOWN</span>把任何機器變成可以拆開的 3D 說明頁</h2>
+  <div class="tags">
+    <span class="tag hot">★ 4.4k</span><span class="tag">單一 HTML</span><span class="tag">three.js</span><span class="tag">60fps 影片</span><span class="tag license">MIT</span>
+  </div>
+
+  <h3>簡介</h3>
+  <div class="panel">
+    <p>你問「這東西怎麼運作？」，Claude 就做一個<b>離線網頁</b>給你：機器在中間運轉，四周的面板讀的是<b>真實數字</b>，按一個鈕就把正在做動作的零件打開，沒人碰它時頁面會自己導覽一圈。像把一副 exploded diagram（爆炸圖）變成能動的教科書。</p>
+    <p>範例包含機械蜜蜂、蠍子、章魚，以及 V8 引擎、Cessna 飛機、Strandbeest 風能行走獸。</p>
+    <figure class="shot cover"><img src="ai-game-skills-guide-assets/teardown-bee.gif" alt="Mellis HB-7 機械蜜蜂模擬器，可拆解並顯示真實數值（動圖）" loading="lazy" data-zoom><figcaption>Mellis HB-7 機械蜜蜂模擬器（官方動圖）。點擊可放大。</figcaption></figure>
+    <div class="gallery">
+      <figure class="gal"><img src="ai-game-skills-guide-assets/teardown-scorpion.webp" alt="Telson SC-8 機械蠍子模擬器" loading="lazy" data-zoom><figcaption>Telson SC-8 機械蠍子（取自官方動圖的畫面）</figcaption></figure>
+      <figure class="gal"><img src="ai-game-skills-guide-assets/teardown-octopus.webp" alt="Pelagos OC-8 機械章魚模擬器" loading="lazy" data-zoom><figcaption>Pelagos OC-8 機械章魚（取自官方動圖的畫面）</figcaption></figure>
+    </div>
+  </div>
+
+  <h3>實例</h3>
+  <div class="panel">
+<pre><code># 直接用大白話跟 Claude Code 說：
+「做一個可以拆開的四行程摩托車引擎模擬器。」
+「機械錶是怎麼計時的？用模擬器給我看。」
+「做一台液壓挖土機手臂的拆解，並錄一段 20 秒影片。」
+
+# 或先跑內建的三個範例：
+node sims/build.mjs v8-live          # → teardown-out/dist/v8-live.html
+node sims/build.mjs cessna-live
+node sims/build.mjs strandbeest-live</code></pre>
+  </div>
+
+  <h3>詳細說明</h3>
+  <div class="panel">
+    <p><b>安裝</b>：</p>
+<pre><code>npx skills add elvarofficial/teardown -g -a claude-code
+# 然後在安裝資料夾執行一次：
+npm install &amp;&amp; npx playwright install chromium</code></pre>
+    <p>需求：Node.js 20+、錄影片要 <code>ffmpeg</code>、配音要 Python 3。</p>
+    <p><b>資料夾裡有什麼</b>：</p>
+    <div class="scroll"><table>
+      <tr><th>路徑</th><th>角色</th></tr>
+      <tr><td><code>SKILL.md</code></td><td>Claude 讀的說明：機器怎麼建、怎樣才算「看起來對」、審查迴圈</td></tr>
+      <tr><td><code>sims/kit/</code></td><td>執行環境、舞台、shader 預熱</td></tr>
+      <tr><td><code>sims/v8-*</code> 等</td><td>三台完整機器：<code>-shared</code> 是機器本體、<code>-live</code> 是頁面、<code>-film</code> 是錄好的導覽</td></tr>
+      <tr><td><code>sims/build.mjs</code></td><td>把機器打包成單一 HTML，three.js 與字型都內嵌</td></tr>
+      <tr><td><code>sims/capture.mjs</code></td><td>逐格渲染成 60fps mp4，或輸出供審查的靜幀表</td></tr>
+      <tr><td><code>sfx/</code>、<code>run_sfx.py</code></td><td>程序化音效，隨影片時間軸，master 到 −14 LUFS</td></tr>
+    </table></div>
+    <p>它建立在 <a href="https://github.com/whaleyxbt/claude-motion">whaleyxbt/claude-motion</a>（MIT）之上：執行環境、逐幀擷取、聲音引擎與審查規則都來自那裡；取樣音效為 Freesound 的 CC0。</p>
+    <a class="btn" href="https://github.com/elvarofficial/teardown" target="_blank" rel="noopener">開啟 GitHub 專案 ↗</a>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="blender">
+  <h2><span class="num">04 / BLENDER-SKILLS</span>讓代理人跑完整個 Blender 3D 管線</h2>
+  <div class="tags">
+    <span class="tag hot">★ 3.0k</span><span class="tag">28 個技能</span><span class="tag">79 個測試</span><span class="tag">Blender 5.2 LTS+</span><span class="tag license">MIT</span>
+  </div>
+
+  <h3>簡介</h3>
+  <div class="panel">
+    <p>如果說 prompt2rig 處理「動作」，這個專案處理「3D 資產本身」：從建模、UV、貼圖、烘焙、綁骨（rigging，幫模型裝骨架）、動畫、衣服、頭髮，一路到最佳化、匯出、算圖、影片、天氣、模擬與 QA，共 28 個技能，<b>每個腳本都在真的 Blender 裡跑過測試</b>（79 個 headless 測試）。</p>
+    <p>支援 Claude Code、Codex、<b>OpenCode</b>、Gemini CLI、Copilot、Cursor。可選配 Blender MCP server：有它就操作你<b>開著的那個 Blender</b>；沒有就背景執行 Blender。需要 Blender 5.2 LTS 以上（驗證於 5.3）。</p>
+    <figure class="shot cover"><img src="ai-game-skills-guide-assets/blender-banner.png" alt="Blender Skills 專案橫幅" loading="lazy" data-zoom><figcaption>專案橫幅。圖片來源：官方 repository。</figcaption></figure>
+  </div>
+
+  <h3>實例</h3>
+  <div class="panel">
+<pre><code># 直接對代理人說：
+「做一個可給 Unreal 用的 game-ready 木箱，要烘焙法線貼圖和 LOD。」
+「用 Rigify 幫這個角色綁骨，加一段走路循環，匯出到 Unity。」
+「把這條街做成下雨的夜晚，要有水窪和閃電。」
+
+# 安裝（Claude Code 外掛）
+/plugin marketplace add EL4CTEO/blender-skills
+/plugin install blender-agent-skills@blender-agent-skills
+
+# 或給任意 agent 用
+git clone https://github.com/EL4CTEO/blender-skills
+.\blender-skills\install\install.ps1     # Windows</code></pre>
+  </div>
+
+  <h3>詳細說明</h3>
+  <div class="panel">
+    <p><b>技能分組（節錄）</b>：</p>
+    <div class="scroll"><table>
+      <tr><th>類別</th><th>技能</th></tr>
+      <tr><td>入門／場景</td><td><code>blender-core</code>（先讀這個：5.x API 規則、任務路由）、<code>blender-scene-setup</code></td></tr>
+      <tr><td>建模</td><td>hard-surface modeling、sculpting、retopology-uv、geometry-nodes</td></tr>
+      <tr><td>材質</td><td>PBR materials、texturing、texture baking（normal / AO / curvature / ORM）</td></tr>
+      <tr><td>角色</td><td>character-rigging、facial-shapekeys（ARKit 52 表情）、animation、clothing、hair-grooming</td></tr>
+      <tr><td>最佳化／匯出</td><td>game-optimization（預算、LOD、draw call）、export-pipelines（Roblox / Unity / Unreal / Godot / web / USD）</td></tr>
+      <tr><td>畫面</td><td>rendering、lighting-lookdev、stylized-npr（卡通描邊）、environment-kits</td></tr>
+      <tr><td>動態／細節</td><td>simulation、time-of-day、weather-fx、video-editing</td></tr>
+      <tr><td>工程</td><td>addon-development、pipeline-automation、asset-qa、workflow-recipes</td></tr>
+    </table></div>
+    <p><b>開發者檢查</b>：</p>
+<pre><code>python tools/validate_skills.py   # 規格 + token 預算檢查
+python tools/run_tests.py         # 79 個 headless Blender 測試（可用 BLENDER_EXE 指定執行檔）</code></pre>
+    <p>README 還附了「<a href="https://el4cteo.github.io/blender-skills/comparison/" target="_blank" rel="noopener">有技能 vs 沒技能</a>」的對照頁：同一個模型、同一個 prompt，看差異（下圖左：沒有技能；右：有技能）。這也是判斷「技能到底有沒有用」最誠實的方式。</p>
+    <figure class="shot"><img src="ai-game-skills-guide-assets/blender-compare.jpg" alt="混凝土牆比較：左側沒有使用技能，右側使用技能" loading="lazy" data-zoom><figcaption>官方對照圖：左為沒有技能，右為使用技能。圖片來源：官方 repository。</figcaption></figure>
+    <a class="btn" href="https://github.com/EL4CTEO/blender-skills" target="_blank" rel="noopener">開啟 GitHub 專案 ↗</a>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="scenario">
+  <h2><span class="num">05 / SCENARIO-LABS / SKILLS</span>素材生產的「控制台」：選模型、算價格、保一致性</h2>
+  <div class="tags">
+    <span class="tag hot">★ 4.2k</span><span class="tag">100+ 技能</span><span class="tag">Scenario MCP</span><span class="tag">DCC 專家團隊</span><span class="tag license">MIT</span>
+  </div>
+
+  <h3>簡介</h3>
+  <div class="panel">
+    <p>這是一大套給 AI 代理人的「素材部門」：透過 <b>Scenario MCP server</b> 產生圖片、影片、聲音、貼圖、天空盒、3D 模型和客製訓練模型。它最與眾不同的是三件事：</p>
+    <ul>
+      <li><b>先選對模型</b>：技能的顆粒度細到「某個模型家族的某個成員、它能吃幾張參考圖、解析度上限是多少」。</li>
+      <li><b>花錢前先報價</b>：dry-run pricing（試算價格）再做，還有 model comparison（同一 brief 打不好的模型評比）。</li>
+      <li><b>一致性是公開問題</b>：<code>scenario-identity-library</code> 把角色／產品登錄成可重用的身份，<code>scenario-consistency</code> 用 baseline + delta 提示、參考圖與 control map 把同一角色從頭用到尾。</li>
+    </ul>
+    <p>最後還有一組<b>專家工具</b>：不是呼叫 MCP，而是直接操作你本機的 ZBrush、Blender、Maya、Unreal、Unity、Godot、Roblox Studio，把專家教程與官方文件提煉成技能。</p>
+    <figure class="shot logo"><img src="ai-game-skills-guide-assets/scenario-logo.png" alt="Scenario 官方標誌" loading="lazy" data-zoom><figcaption>Scenario 官方標誌。圖片來源：官方 repository。</figcaption></figure>
+  </div>
+
+  <h3>實例</h3>
+  <div class="panel">
+<pre><code># 安裝全部 Scenario 技能；或只裝一個
+npx skills add scenario-labs/skills --skill scenario
+npx skills add scenario-labs/skills   # 互動選單依主題挑
+
+# 連上 Scenario MCP（OAuth 登入，或用 API key）
+claude mcp add --transport http scenario https://mcp.scenario.com/mcp
+
+# 固定到某個 reviewed 版本（CI /  reproducible 用）
+npx skills@1.7.4 add scenario-labs/skills#&lt;commit&gt; --skill &lt;name&gt;</code></pre>
+    <p>可以對代理人說：「幫我做一套品牌識別（SVG logo、配色、字體規格、若干 variant）」、「把這張材質貼圖做成可重複的磚塊材質」、「把這段角色圖做成走路循環精靈表」、「用 Seedance 先出便宜 480p 草稿，挑中再出 1080p」，或「做一支 15 秒可玩廣告並包成九種廣告網路格式」。</p>
+  </div>
+
+  <h3>詳細說明</h3>
+  <div class="panel">
+    <p><b>技能地圖（節錄，完整清單見 README）</b>：</p>
+    <div class="scroll"><table>
+      <tr><th>類別</th><th>代表技能</th></tr>
+      <tr><td>起步／方向</td><td><code>scenario</code>（連 MCP 與核心生成迴圈）、<code>scenario-inspiration</code>（A/B/C/D 概念選項、情緒板）</td></tr>
+      <tr><td>圖片</td><td>image、multi-reference、product-shots、brand-kit、image-editing、text-overlay、storyboards、comic-creator</td></tr>
+      <tr><td>遊戲與 3D</td><td>game-assets、sprite-animation、textures、skyboxes、3d、video-to-motion、playable-ads</td></tr>
+      <tr><td>影片／聲音</td><td>video、video-editing、color-grade、audio、video-assembly、caption-studio、kinetic-film</td></tr>
+      <tr><td>審核與組織</td><td>quality-gate（pass / warn / fail）、refine-loop、model-comparison、asset-analysis、delete-restore</td></tr>
+      <tr><td>模型家族</td><td>gpt-image、seedream、gemini-image、veo、seedance、kling、minimax-music、elevenlabs、meshy、rodin……</td></tr>
+      <tr><td>專家工具</td><td>ZBrush（1 個 lead + 8 個專家）、Blender（1 + 14）、Maya、Unreal、Unity、Godot、Roblox</td></tr>
+    </table></div>
+    <p>技能遵循 <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> 格式，所以能給 Claude Code、Cursor、Codex、Copilot 等 70+ 代理人用。更新用 <code>npx skills update</code>；想固定在經過審核的狀態，就把 installer 與 commit 都 pin 住。</p>
+    <div class="note">提醒：Scenario 技能需要 Scenario 帳號／MCP 連線；專家工具則需要你本機裝了對應軟體。兩者是不同路線，別混在一起看。</div>
+    <a class="btn" href="https://github.com/scenario-labs/skills" target="_blank" rel="noopener">開啟 GitHub 專案 ↗</a>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="prompt2rig">
+  <h2><span class="num">06 / PROMPT2RIG</span>打一句動作，讓任何角色演出來</h2>
+  <div class="tags">
+    <span class="tag hot">★ 626</span><span class="tag">文字 → 動作</span><span class="tag">GVHMR + WiLoR</span><span class="tag">Mixamo / .glb</span><span class="tag">Apache-2.0（有限制）</span>
+  </div>
+
+  <h3>簡介</h3>
+  <div class="panel">
+    <p>Patch（patch.gg）出的工具：<b>輸入一個動作描述，影片模型把它演出來，再把動作「搬」到你的角色身上</b>。看到的是一段 AI 影片，拿到的是可以放進 Blender／Unity 的骨架動畫，連手指都在動。</p>
+    <div class="flow"><span>文字提示</span><i>→</i><span>FLUX 3 Max / H3 Max Turbo 生成影片</span><i>→</i><span>GVHMR 還原 3D 身體 + WiLoR 手指</span><i>→</i><span>即時套到 Mixamo 角色</span><i>→</i><span>.glb 匯出</span></div>
+    <figure class="shot cover"><img src="ai-game-skills-guide-assets/prompt2rig-header.png" alt="prompt2rig 宣傳圖：輸入動作，角色跟著表演" loading="lazy" data-zoom><figcaption>官方宣傳圖：「輸入一個動作，角色就跟著演出」。圖片來源：官方 repository。</figcaption></figure>
+    <p>它聰明的地方是<b>兩段式</b>：瀏覽器用 MediaPipe 立刻給你 previews（即時回饋，蓋掉等待時間），本機 GPU 再跑 HQ（high quality，高品質）版本當作最終結果——GVHMR 一次看完整段影片，輸出固定比例的關節旋轉與考慮重力的根路徑，所以不會抖、不會把手拉長、不會前臂扭轉。</p>
+  </div>
+
+  <h3>實例</h3>
+  <div class="panel">
+<pre><code># 需要：Node 18+ 與 fal 的 API key
+git clone https://github.com/blendi-remade/prompt2rig &amp;&amp; cd prompt2rig
+cp .env.example .env        # 填入 FAL_KEY
+node server.mjs             # → http://localhost:5177（即時預覽已可用）
+
+# HQ 模式（Windows + NVIDIA GPU + uv + ffmpeg）
+hq\setup.ps1
+# 還要到 smpl-x.is.tue.mpg.de 下載 SMPLX_NEUTRAL.npz 放到 hq/body_models/smplx/
+hq\.venv\Scripts\python hq\worker.py    # → 127.0.0.1:5178
+
+# 把某次結果 render 成攝影棚影片
+&amp; "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P tools/render_blender.py -- takes/&lt;take&gt;.glb --side-by-side</code></pre>
+    <p>適合重定向的提示：<b>正對鏡頭、四肢遠離身體</b>——跳舞、踢腿、武術型、運動模仿、慶祝、清楚的手勢。翻滾、旋轉、地板動作、手臂交叉或被擋住，會讓單鏡頭姿態估計判斷錯誤。</p>
+    <figure class="shot"><img src="ai-game-skills-guide-assets/prompt2rig-app.png" alt="prompt2rig 應用程式介面：左側是生成的影片與姿態疊圖，中間是角色舞台，下方是結果列表" loading="lazy" data-zoom><figcaption>官方 App 介面：左為生成影片與姿態疊圖，中為角色舞台，下方為各次結果。圖片來源：官方 repository。</figcaption></figure>
+    <p>另一個功能是 <b>stream mode</b>：一段接一段的連續演出，每次新片段都從上一段的最後一帧接著走，HQ 動作好了就播，等待下一段生成時用短 idle 片段墊著。</p>
+  </div>
+
+  <h3>詳細說明</h3>
+  <div class="panel">
+    <p><b>速度（5 秒片段、RTX 4090）</b>：</p>
+    <div class="scroll"><table>
+      <tr><th>階段</th><th>在哪裡</th><th>時間</th></tr>
+      <tr><td>FLUX 3 Max（720p）生成影片</td><td>fal 雲端</td><td>約 8–9 秒（GPU 4.5 秒）</td></tr>
+      <tr><td>H3 Max Turbo（480p）</td><td>fal 雲端</td><td>約 2–3 秒（GPU 0.5 秒）</td></tr>
+      <tr><td>MediaPipe 即時預覽</td><td>瀏覽器</td><td>立即</td></tr>
+      <tr><td>GVHMR → SMPL 旋轉 → Mixamo</td><td>本機 GPU worker</td><td>約 3.5–4 秒</td></tr>
+      <tr><td>WiLoR 手指（與 GVHMR 平行）</td><td>本機 GPU worker</td><td>+約 0.3 秒</td></tr>
+    </table></div>
+    <p><b>授權要特別注意</b>（這是七個裡最需要看清楚的一個）：</p>
+    <div class="scroll"><table>
+      <tr><th>元件</th><th>授權</th><th>可商用？</th></tr>
+      <tr><td>prompt2rig 自己的程式</td><td>Apache-2.0</td><td>✅</td></tr>
+      <tr><td>GVHMR（HQ 動作）</td><td>教育／研究／非營利</td><td>❌</td></tr>
+      <tr><td>SMPL-X 身體模型</td><td>非商用、需註冊</td><td>❌（需向 Meshcapade 取得授權）</td></tr>
+      <tr><td>WiLoR（手指）</td><td>CC-BY-NC-ND</td><td>❌</td></tr>
+      <tr><td>MANO 手部模型</td><td>非商用、需註冊</td><td>❌</td></tr>
+      <tr><td>MediaPipe / three.js</td><td>Apache-2.0 / MIT</td><td>✅</td></tr>
+    </table></div>
+    <div class="note warn"><b>簡單說</b>：網頁 App、即時預覽、影片生成可商用；<b>HQ 路徑（GVHMR／SMPL-X／WiLoR／MANO）是研究／非商用</b>。要做商業產品，得換掉或買下這些元件。</div>
+    <p><b>程式結構</b>：<code>server.mjs</code>（零依賴，代理 fal 請求，key 留在伺服器）、<code>public/app.js</code>（UI、生成佇列、即時姿態迴圈、播放混合、stream mode、GLB 匯出）、<code>public/retarget.js</code>（MediaPipe / SMPL 旋轉 → 骨骼、手指、rig 對 rig 複製）、<code>hq/worker.py</code>（FastAPI 包住 <code>gvhmr</code>）、<code>hq/hands.py</code>（WiLoR／MediaPipe 手指追蹤）、<code>bench/</code>（手部姿態測試台）。</p>
+    <a class="btn" href="https://github.com/blendi-remade/prompt2rig" target="_blank" rel="noopener">開啟 GitHub 專案 ↗</a>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="open3d">
+  <h2><span class="num">07 / OPEN-3D-SKILLS</span>用程式碼做 3D 網站，並親自檢查它</h2>
+  <div class="tags">
+    <span class="tag hot">★ 546</span><span class="tag">8 個技能</span><span class="tag">three.js</span><span class="tag">60fps 錄影</span><span class="tag license">MIT</span>
+  </div>
+
+  <h3>簡介</h3>
+  <div class="panel">
+    <p>八個技能，把「3D／動畫網站」的整套工作流包起來：即時 three.js 場景、隨滾動播放的影片、Safari 也能播的透明影片、眼神跟著游標的角色、機器爆炸圖、背後的 AI 素材规划，以及<b>用真瀏覽器檢查成果</b>與<b>錄成 60fps 影片</b>。</p>
+    <p>作者的原則很務實：<b>每個技巧都先用它做出一個真網站，每個腳本都先在真實素材上跑過</b>。示範的希臘式亭子與馬達爆炸圖，全部是程式碼生成——沒有模型檔、沒有要下載的貼圖。</p>
+    <figure class="shot cover"><img src="ai-game-skills-guide-assets/open3d-cover.webp" alt="Open 3D Skills 封面：3D 網站畫面" loading="lazy" data-zoom><figcaption>官方封面。圖片來源：官方 repository。</figcaption></figure>
+  </div>
+
+  <h3>實例</h3>
+  <div class="panel">
+<pre><code># 安裝全部（npx skills 需要 Node 22.20+）
+npx skills add Moh4696/open-3d-skills
+npx skills add Moh4696/open-3d-skills -g -y                    # 全部技能、全部 agent、不要問
+npx skills add Moh4696/open-3d-skills --skill threejs-scene     # 只裝一個
+
+# 之後對代理人說：
+「做一個黃昏時分的圓形古典亭子，草地上有長影子。」
+「把上面那個亭子改成夜晚，星光下有燈籠從裡面透出光。」
+「做一個可交互的電動馬達爆炸圖，可以切換 X 光與剖面。」</code></pre>
+    <div class="gallery">
+      <figure class="gal"><img src="ai-game-skills-guide-assets/open3d-pavilion-gold.webp" alt="黃昏時分的圓形古典亭子，草地上還有長影子" loading="lazy" data-zoom><figcaption>threejs-scene 起始場景：黃昏亭子。</figcaption></figure>
+      <figure class="gal"><img src="ai-game-skills-guide-assets/open3d-pavilion-night.webp" alt="夜晚的亭子，星光下有燈籠透出光" loading="lazy" data-zoom><figcaption>同一個場景改成夜晚。</figcaption></figure>
+      <figure class="gal"><img src="ai-game-skills-guide-assets/open3d-motor.webp" alt="電動馬達正在自我分解的動畫畫面" loading="lazy" data-zoom><figcaption>exploded-view 示範：馬達拆解。</figcaption></figure>
+      <figure class="gal"><img src="ai-game-skills-guide-assets/open3d-motor-exploded.webp" alt="馬達完全爆炸，每個零件都有引線標籤" loading="lazy" data-zoom><figcaption>完全爆炸圖，附零件標籤。</figcaption></figure>
+    </div>
+  </div>
+
+  <h3>詳細說明</h3>
+  <div class="panel">
+    <p><b>八個技能</b>：</p>
+    <div class="scroll"><table>
+      <tr><th>技能</th><th>做什麼</th></tr>
+      <tr><td><code>threejs-scene</code></td><td>用程式碼做即時 3D 網站：建築、載具、機械、地景；天空／太陽預設、柔和陰影、AO、bloom、instancing、相機飛行、品質分級</td></tr>
+      <tr><td><code>scroll-film</code></td><td>滾動控制的影片：片段首尾幀串接、字幕停留、手機版、載入順序、減少動態</td></tr>
+      <tr><td><code>motion-assets</code></td><td>先列素材清單、prompt 與成本，等你點頭才花錢；風格一致、模型依能力挑選</td></tr>
+      <tr><td><code>alpha-cutout</code></td><td>從綠幕／key plate 影片做出透明影片：逐幀量測底色、邊緣去混色、輸出含 Safari 在內的所有瀏覽器格式</td></tr>
+      <tr><td><code>cursor-rig</code></td><td>頭跟著游標轉的手繪角色：姿勢格點、固定身體、即時眨眼</td></tr>
+      <tr><td><code>exploded-view</code></td><td>機械原理說明：分階段拆解、X 光、剖面、引線標籤、點選零件</td></tr>
+      <tr><td><code>site-check</code></td><td>在 headless Chromium 與 WebKit、三種尺寸下檢查頁面：幀時間、draw call、錯誤、空白畫布、溢出</td></tr>
+      <tr><td><code>frame-capture</code></td><td>用虛擬時鐘逐幀錄出精確 60fps 影片，並做並排／上下比較</td></tr>
+    </table></div>
+    <p><b>四步工作流</b>：</p>
+    <ol>
+      <li><b>Plan</b>：<code>motion-assets</code> 寫概念、清單、prompt 與成本，花錢前先問。</li>
+      <li><b>Make</b>：<code>threejs-scene</code> 做即時部分；<code>scroll-film</code> / <code>alpha-cutout</code> / <code>cursor-rig</code> 把生成影片變成頁面動態；<code>exploded-view</code> 拆機器。</li>
+      <li><b>Check</b>：<code>site-check</code> 在真瀏覽器把所有狀態拍下來，錯誤、空白畫布、手機排版壞掉就失敗。</li>
+      <li><b>Show it</b>：<code>frame-capture</code> 錄成流暢影片給 X / YouTube / 客戶，並做 before-after 比較。</li>
+    </ol>
+    <p><b>需求</b>：Node 22.20+；Python 3.9+（<code>pip install -r requirements.txt</code> 裝 Playwright、Pillow、NumPy、OpenCV，再 <code>python3 -m playwright install chromium webkit</code>）；ffmpeg 在 PATH。影像／影片生成服務<b>任选一家</b>即可——技能描述的是模型「必須會什麼」，而非綁死某家；README 說它們是用 Higgsfield、MiniMax、Kling、Seedance、Nano Banana 做出來的。</p>
+    <p>模組是純 ES modules，<b>不需建置流程，也能用在 React / Vue / Svelte</b>。技能可以只裝一個，彼此用名字互相提及但都能單獨運作。</p>
+    <a class="btn" href="https://github.com/Moh4696/open-3d-skills" target="_blank" rel="noopener">開啟 GitHub 專案 ↗</a>
+  </div>
+</section>
+
+<!-- ============ 搭配 ============ -->
+<section id="combo">
+  <h2><span class="num">08 / HOW THEY FIT TOGETHER</span>把它們串成一條生產線</h2>
+  <p class="sub">七個專案不是互相替代品，而是可以接力。下面是一條合理路線：</p>
+  <div class="panel">
+    <div class="flow">
+      <span>① 想清楚：<a href="#studios">Game Studios</a> 出一頁 brief + 可玩原型</span><i>→</i>
+      <span>② 生素材：<a href="#scenario">Scenario</a>／<a href="#sprite">Sprite Forge</a>／<a href="#blender">Blender Skills</a></span><i>→</i>
+      <span>③ 綁動作：<a href="#prompt2rig">prompt2rig</a></span><i>→</i>
+      <span>④ 做頁面：<a href="#open3d">Open 3D Skills</a></span><i>→</i>
+      <span>⑤ 解釋構造：<a href="#teardown">teardown</a></span><i>→</i>
+      <span>⑥ 驗證：<code>site-check</code> + 無頭瀏覽器</span>
+    </div>
+    <div class="grid">
+      <div class="tile"><b>如果你只有時間試一個</b><small>想做遊戲 → Game Studios（最完整、門檻最低，先有可玩的東西）。</small></div>
+      <div class="tile"><b>如果你缺的是美術</b><small>2D 角色動畫 → Sprite Forge；3D 資產 → Blender Skills；要品牌一致性與成本控管 → Scenario。</small></div>
+      <div class="tile"><b>如果你要做作品集網站</b><small>Open 3D Skills 直接給你場景、滾動敘事、檢查與錄影。</small></div>
+      <div class="tile"><b>如果你要教別人「它怎麼動」</b><small>teardown 把機構變成可拆、有真實數值的互動頁。</small></div>
+    </div>
+    <div class="note">共同語言：這七個都把「技能」做成<b>給 AI 讀的結構化說明書</b>（SKILL.md + 腳本 + 參考資料），而不是一個聊天提示。差別只在於：<b>誰來負責判斷成果好不好的最後一哩</b>——有用數字量測的（Sprite Forge、open-3d-skills），有用眼睛看截圖的（Game Studios、teardown），也有先報價再動手的（Scenario、motion-assets）。</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><b>資料來源</b>：各專案 GitHub README，擷取於 2026-11-29。Star 數為當時快照，會變動；功能與授權請以各專案官方 repository 為準。頁內圖片均取自各專案官方 GitHub repository／README（或 GitHub 自動產生的專案預覽圖），僅作介紹用途，著作權屬原作者所有。</p>
+  <p>
+    <a href="https://github.com/Donchitos/Claude-Code-Game-Studios" target="_blank" rel="noopener">Donchitos/Claude-Code-Game-Studios</a> ·
+    <a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">0x0funky/agent-sprite-forge</a> ·
+    <a href="https://github.com/elvarofficial/teardown" target="_blank" rel="noopener">elvarofficial/teardown</a> ·
+    <a href="https://github.com/EL4CTEO/blender-skills" target="_blank" rel="noopener">EL4CTEO/blender-skills</a> ·
+    <a href="https://github.com/scenario-labs/skills" target="_blank" rel="noopener">scenario-labs/skills</a> ·
+    <a href="https://github.com/blendi-remade/prompt2rig" target="_blank" rel="noopener">blendi-remade/prompt2rig</a> ·
+    <a href="https://github.com/Moh4696/open-3d-skills" target="_blank" rel="noopener">Moh4696/open-3d-skills</a>
+  </p>
+</footer>
+
+<button id="top" title="回到頂部">↑ 頂部</button>
+<div class="lightbox" id="lightbox"><img id="lightbox-img" alt=""><span>點擊任意處或按 Esc 關閉</span></div>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress'), topBtn=document.getElementById('top');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?window.scrollY/h*100:0)+'%';
+    topBtn.style.display=window.scrollY>500?'block':'none';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  var lb=document.getElementById('lightbox'), lbi=document.getElementById('lightbox-img');
+  [].slice.call(document.querySelectorAll('img[data-zoom]')).forEach(function(img){
+    img.addEventListener('click',function(){
+      lbi.src=this.src; lbi.alt=this.alt; lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('open'); lbi.src=''});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open'); lbi.src=''}});
+
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)});
+        }
+      });
+    },{rootMargin:'-15% 0px -75% 0px'});
+    sections.forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
